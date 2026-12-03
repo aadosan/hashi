@@ -35,7 +35,7 @@ export function buildRules(template, allowed) {
   if (allowed === 'any') check = 'true';
   else {
     if (!allowed.length) {
-      throw new Error('ALLOWED_UIDS is empty: add your uid to .env (see docs/SETUP-M3.md).');
+      throw new Error('ALLOWED_UIDS is empty: add your uid to .env (see docs/SETUP.md).');
     }
     for (const uid of allowed) {
       if (!/^[A-Za-z0-9]{10,128}$/.test(uid))

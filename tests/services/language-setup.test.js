@@ -26,6 +26,7 @@ describe('setUpLanguage', () => {
       'Meaning',
     ]);
     expect(prod?.waitFor).toEqual({ noteTypeId: rec?.id, days: 3 });
+    expect(rec?.sortField).toBe(0); // the Library shows the word
     expect(types.some((t) => t.name === 'Polish Phrase')).toBe(true);
 
     // a manually added word pairs up: Production waits for Recognition

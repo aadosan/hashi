@@ -62,7 +62,9 @@ Firestore rules admit only the uids in `ALLOWED_UIDS`; the rules file is generat
    commit and push. (Google sign-in in the installed iPhone app needs the sign-in pages on your own domain.)
 2. https://app.netlify.com → **Add new site → Import an existing project → GitHub** → your fork. Build
    settings come from `netlify.toml`.
-3. **Site configuration → Environment variables**: every variable from your `.env` (mark keys as secret),
+3. **Site configuration → Environment variables**: every variable from your `.env`. Mark the server keys as secret (`GEMINI_*`, `AZURE_SPEECH_KEY`,
+   `VAPID_PRIVATE_KEY`, `FIREBASE_PRIVATE_KEY`); the `VITE_*` values are public (they are built into the app),
+   so do not mark them secret,
    with one difference: `VITE_FIREBASE_AUTH_DOMAIN` = your Netlify domain (e.g. `my-hashi.netlify.app`), not
    `firebaseapp.com`. `VITE_*` values are built into the app, so add them before the first deploy (or
    redeploy after changing them).

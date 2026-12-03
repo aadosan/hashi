@@ -146,6 +146,12 @@ users/{uid}/meta/streak           (cleared study days, §12.0; arrayUnion)
 - "Save to note" appends the answer to a chosen field (synced like any edit).
 - AI needs a connection; the panel shows an offline state instead of failing silently.
 
+### 11.0 Add with AI
+- On the Add screen, the user describes in free text what they heard or want to learn; the model proposes notes, one per item (at most 10), which the user reviews, edits and saves one by one or all at once. Follow-up messages change the list ("use kanji in the second one").
+- Only decks marked in their options take part (Deck options > Add with AI: all / words / phrases / grammar). Without a marked deck the panel says so before anything is typed.
+- Each deck gets the general card types of its study language: Japanese (Japanese, Reading, Romaji, English, Topic, Notes), Polish and English (Word, Pronunciation, Meaning, Grammar, Example, ExampleMeaning, Topic, Notes). Note types are created on first save. A word is a Recognition and a Production note; the Production card waits 3 days after its Recognition card is first studied (changeable per word in the preview).
+- The model sees the deck's existing notes (word | meaning | topic) and warns about duplicates; new notes go to the end of the deck in the order they are added. Meanings are written in the AI answer language; Pronunciation is katakana for learners who read Japanese, else IPA.
+
 ### 11.1 Pronunciation
 - Two speaker buttons on the answer side (Study, keys R / Shift+R) and in the editor preview: pink = female voice, blue = male voice. They read the card's word in the deck's studied language: for Japanese the Japanese field with its kana reading as an SSML alias, so the card's reading is used; for Polish and English the word field in Latin script (CLAUDE.md, Study languages).
 - netlify/functions/tts.mjs (/api/tts): same token + ALLOWED_UIDS checks as /api/ai; Azure AI Speech REST (AZURE_SPEECH_KEY, AZURE_SPEECH_REGION; free tier F0, a 429 over the quota bills nothing; a refused key, e.g. a disabled Azure subscription, is reported as such); returns MP3.
@@ -160,7 +166,7 @@ users/{uid}/meta/streak           (cleared study days, §12.0; arrayUnion)
 ### 12.0 Study streak
 - A study day (04:00 in the collection zone) counts when it is cleared: at least one answer that day and no reviews left on the deck list (deck limits and the backlog recovery cap apply; learning steps and new cards are not required). A day with nothing due is cleared by one answer.
 - A day a freeze covered for at least half is skipped: it neither extends nor breaks the streak (also for "I was away since"). Today does not break the streak until it is over.
-- Cleared days are stored in users/{uid}/meta/streak (`days`, day numbers, written with arrayUnion; local-only mode: this device). New users start at 0; `__anki.seedStreak('YYYY-MM-DD')` (dev) marks days up to yesterday.
+- Cleared days are stored in users/{uid}/meta/streak (`days`, day numbers, written with arrayUnion; local-only mode: this device). New users start at 0; `__hashi.seedStreak('YYYY-MM-DD')` (dev) marks days up to yesterday.
 - Shown in the top bar on every screen, left of the sync status (🔥, ❄️ while frozen, hidden at 0, links to Stats; `shell.setStreak`) and a tile in Stats (current and best).
 
 ### 12.1 Study reminders

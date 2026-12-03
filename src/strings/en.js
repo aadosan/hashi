@@ -119,11 +119,8 @@ export const strings = {
       `Production card${sort ? ` (Sort ${sort})` : ''} comes `,
     productionAfter: ' days after you first study the recognition card.',
     productionDays: 'Days before the Production card',
-    production: (/** @type {string} */ sort) =>
-      `Production card${sort ? ` (Sort ${sort})` : ''} comes 2 weeks after you first study the recognition card.`,
     aiDuplicate: (/** @type {string} */ d) => `The AI thinks this already exists: ${d}`,
-    duplicateIn: (/** @type {string} */ deck) =>
-      `A note with the same Japanese is already in ${deck}.`,
+    duplicateIn: (/** @type {string} */ deck) => `A note with the same word is already in ${deck}.`,
     warnings: {},
     save: 'Save',
     discard: 'Discard',
@@ -773,12 +770,11 @@ export const strings = {
     localOnly: 'Local only: Firebase is not configured (.env). Data stays on this device.',
     notAllowedTitle: 'Access not set up yet',
     notAllowedBody: (/** @type {string} */ email) =>
-      `${email} signed in, but this account is not allowed to use the database yet. Add the uid below to ALLOWED_UIDS in .env and deploy the rules (docs/SETUP-M3.md).`,
+      `${email} signed in, but this account is not allowed to use the database yet. Add the uid below to ALLOWED_UIDS in .env and deploy the rules (docs/SETUP.md).`,
     yourUid: 'Your uid',
     copyUid: 'Copy uid',
   },
   build: {
-    production: 'Production',
     staging: 'Staging',
     preview: 'Preview',
     development: 'Development',

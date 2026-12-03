@@ -16,8 +16,8 @@ rules_version = '2';
 // data version of the build. An update of such a document must come from the same
 // or a newer data version and carry `_at` set to the server time of this write.
 // A build that predates `_v` writes no `_at`; its card writes merge into the
-// document and would otherwise keep the stored `_v` (2026-11-06: an old cached PWA
-// recomputed 122 cards with its old scheduler).
+// document and would otherwise keep the stored `_v` (an old cached PWA would
+// recompute cards with its old scheduler).
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid}/{collection}/{docId} {

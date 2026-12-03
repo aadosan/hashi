@@ -122,10 +122,8 @@ export const strings = {
       `Production カード${sort ? `（Sort ${sort}）` : ''}は認識カードの初回学習から `,
     productionAfter: ' 日後に出ます。',
     productionDays: 'Production カードまでの日数',
-    production: (sort) =>
-      `産出カード${sort ? `（Sort ${sort}）` : ''}は認識カードを初めて学習してから 2 週間後に出ます。`,
     aiDuplicate: (d) => `AI によると既にあります: ${d}`,
-    duplicateIn: (deck) => `同じ日本語のノートが ${deck} にあります。`,
+    duplicateIn: (deck) => `同じ単語のノートが ${deck} にあります。`,
     warnings: {},
     save: '保存',
     discard: '破棄',
@@ -759,12 +757,11 @@ export const strings = {
     localOnly: 'ローカルのみ: Firebase が設定されていません（.env）。データはこの端末に残ります。',
     notAllowedTitle: 'アクセスがまだ設定されていません',
     notAllowedBody: (email) =>
-      `${email} でサインインしましたが、このアカウントはまだデータベースを使えません。下の uid を .env の ALLOWED_UIDS に追加し、ルールをデプロイしてください（docs/SETUP-M3.md）。`,
+      `${email} でサインインしましたが、このアカウントはまだデータベースを使えません。下の uid を .env の ALLOWED_UIDS に追加し、ルールをデプロイしてください（docs/SETUP.md）。`,
     yourUid: 'あなたの uid',
     copyUid: 'uid をコピー',
   },
   build: {
-    production: '本番',
     staging: 'ステージング',
     preview: 'プレビュー',
     development: '開発',

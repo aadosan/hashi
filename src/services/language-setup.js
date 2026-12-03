@@ -89,7 +89,8 @@ function languageNoteTypeOps(col, lang, noteTypes, t) {
       })),
       templates: def.templates,
       css: def.css,
-      sortField: def.fields.indexOf('Sort'),
+      // the Library lists notes by their word (Sort only orders new notes)
+      sortField: 0,
       stockKind: 0,
       updatedAt: t,
     };

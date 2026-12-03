@@ -67,6 +67,16 @@ export function aiAddPanel(app) {
   const input = first.box;
   const askButton = first.button;
   askButton.disabled = !app.ai.available;
+  // no deck marked for it yet: say so before the user writes anything
+  if (app.ai.available)
+    app.aiAdd
+      .offeredDecks()
+      .then((n) => {
+        if (n > 0) return;
+        hint.textContent = t.errors.no_decks;
+        askButton.disabled = true;
+      })
+      .catch(() => {});
   const status = h('div');
   const track = h('div', { class: 'ai-add-track' });
   const header = h('div', { class: 'actions-row ai-add-header' });

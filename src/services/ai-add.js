@@ -42,7 +42,8 @@ const draftNoteType = (def) => ({
   fields: def.fields.map((name) => ({ name, sticky: false, rtl: false, font: 'Arial', size: 20 })),
   templates: def.templates,
   css: def.css,
-  sortField: def.fields.indexOf('Sort'),
+  // the Library lists notes by their word (Sort only orders new notes)
+  sortField: 0,
   stockKind: 0,
   updatedAt: 0,
 });
@@ -237,7 +238,12 @@ export function createAiAdd(col, ai) {
     return { ...p, created: notes };
   }
 
-  return { suggest, plan, save };
+  /** How many decks "Add with AI" can add to (0: none is marked in its options). */
+  async function offeredDecks() {
+    return (await load()).decks.length;
+  }
+
+  return { suggest, plan, save, offeredDecks };
 }
 
 /** @typedef {ReturnType<typeof createAiAdd>} AiAdd */

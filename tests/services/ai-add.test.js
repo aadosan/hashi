@@ -54,8 +54,11 @@ async function setup({ mark = true } = {}) {
 
 describe('Add with AI', () => {
   it('offers no deck until one is marked', async () => {
-    const { aiAdd } = await setup({ mark: false });
+    const { col, deckId, aiAdd } = await setup({ mark: false });
+    expect(await aiAdd.offeredDecks()).toBe(0);
     await expect(aiAdd.suggest('neko')).rejects.toThrow('no_decks');
+    await col.setDeckAiRole(deckId, 'vocab');
+    expect(await aiAdd.offeredDecks()).toBe(1);
   });
 
   it('offers marked decks with their Recognition notes as overview', async () => {
@@ -163,6 +166,8 @@ describe('Add with AI', () => {
       'Sort',
     ]);
     expect(nt?.css).toContain('.jp');
+    // the Library lists notes by their word, not by the Sort number
+    expect(nt?.sortField).toBe(0);
   });
 
   it('warns about duplicates and refuses unknown decks and card types', async () => {

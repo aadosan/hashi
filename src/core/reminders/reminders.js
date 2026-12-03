@@ -193,7 +193,7 @@ export function activeHour(hours, hour) {
 }
 
 /**
- * A streak this long gets the rescue reminder (decision 2026-12-03): after one
+ * A streak this long gets the rescue reminder: after one
  * or two days there is little to lose, and an evening push would only nag.
  */
 export const RESCUE_MIN_STREAK = 3;

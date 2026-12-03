@@ -136,10 +136,8 @@ export const strings = {
     productionBefore: (sort) => `Karta Production${sort ? ` (Sort ${sort})` : ''} pojawi się `,
     productionAfter: ' dni po pierwszej nauce karty Recognition.',
     productionDays: 'Dni do karty Production',
-    production: (sort) =>
-      `Karta produkcji${sort ? ` (Sort ${sort})` : ''} pojawi się 2 tygodnie po pierwszej nauce karty rozpoznawania.`,
     aiDuplicate: (d) => `AI uważa, że to już jest: ${d}`,
-    duplicateIn: (deck) => `Notatka z tym samym japońskim jest już w ${deck}.`,
+    duplicateIn: (deck) => `Notatka z tym samym słowem jest już w ${deck}.`,
     warnings: {},
     save: 'Zapisz',
     discard: 'Odrzuć',
@@ -778,12 +776,11 @@ export const strings = {
       'Tylko lokalnie: Firebase nie jest skonfigurowany (.env). Dane zostają na tym urządzeniu.',
     notAllowedTitle: 'Dostęp nie jest jeszcze skonfigurowany',
     notAllowedBody: (email) =>
-      `Konto ${email} jest zalogowane, ale nie ma jeszcze dostępu do bazy danych. Dodaj poniższy uid do ALLOWED_UIDS w .env i wdroż reguły (docs/SETUP-M3.md).`,
+      `Konto ${email} jest zalogowane, ale nie ma jeszcze dostępu do bazy danych. Dodaj poniższy uid do ALLOWED_UIDS w .env i wdroż reguły (docs/SETUP.md).`,
     yourUid: 'Twój uid',
     copyUid: 'Kopiuj uid',
   },
   build: {
-    production: 'Produkcja',
     staging: 'Staging',
     preview: 'Podgląd',
     development: 'Deweloperska',

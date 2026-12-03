@@ -86,7 +86,7 @@ async function connect(root, shell) {
   const fb = initFirebase(config);
   step('auth');
   // dev-only handle for debugging sync from the browser console
-  if (import.meta.env.DEV) /** @type {any} */ (window).__anki = { fb };
+  if (import.meta.env.DEV) /** @type {any} */ (window).__hashi = { fb };
 
   /** @type {import('firebase/auth').User | null} */
   let user = await new Promise((resolve) => {
@@ -284,7 +284,7 @@ async function boot() {
   });
   // dev-only handle for the console
   if (import.meta.env.DEV)
-    /** @type {any} */ (window).__anki = { .../** @type {any} */ (window).__anki, col };
+    /** @type {any} */ (window).__hashi = { .../** @type {any} */ (window).__hashi, col };
   const streak = createStreakService({ col, store: streakStore });
   /** @type {import('./app/context.js').AppContext} */
   const app = {
@@ -334,7 +334,7 @@ async function boot() {
       .catch((e) => console.warn('[streak]', e))
       .finally(() => app.reminders.refreshForecast());
   if (import.meta.env.DEV)
-    /** @type {any} */ (window).__anki.seedStreak = (/** @type {string} */ fromIso) =>
+    /** @type {any} */ (window).__hashi.seedStreak = (/** @type {string} */ fromIso) =>
       streak.seed(fromIso);
 
   let lastPath = location.pathname;
