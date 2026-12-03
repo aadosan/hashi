@@ -373,8 +373,6 @@ export function aiAddPanel(app) {
     const fieldsBox = h('div', { class: 'ai-add-fields' });
     /** which side each preview shows @type {Map<number, boolean>} */
     const backs = new Map();
-    /** field inputs by name, to update one from the place picker @type {Map<string, HTMLInputElement>} */
-    const fieldInputs = new Map();
 
     const refresh = debounce(async () => {
       try {
@@ -503,7 +501,6 @@ export function aiAddPanel(app) {
         ),
       );
       const type = cardType(current.cardType);
-      fieldInputs.clear();
       mount(
         fieldsBox,
         (type?.fields ?? []).map((name) => {
@@ -517,7 +514,6 @@ export function aiAddPanel(app) {
               },
             })
           );
-          fieldInputs.set(name, input);
           return h('label', { class: 'field-label' }, name, input);
         }),
       );
