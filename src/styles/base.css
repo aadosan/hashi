@@ -1,0 +1,263 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+/* the installed app on iOS draws under the status bar: scrolled content stays below the clock */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: var(--page);
+  z-index: 30;
+  pointer-events: none;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.outlet {
+  flex: 1;
+  padding: var(--space);
+  padding-bottom: calc(var(--nav-space) + var(--space));
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Phone: floating "liquid glass" tab bar for one-hand use (iOS 26 style): a
+   detached pill over the content, frosted blur, a specular top edge, a soft sheen
+   and a glass bubble behind the current tab */
+.nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: var(--nav-float);
+  display: flex;
+  justify-content: space-around;
+  height: var(--nav-height);
+  padding: 6px;
+  border-radius: 32px;
+  background: var(--nav-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(200%) brightness(1.06);
+  backdrop-filter: blur(18px) saturate(200%) brightness(1.06);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgb(0 0 0 / 0.04),
+    0 10px 30px rgb(0 0 0 / 0.14),
+    0 2px 6px rgb(0 0 0 / 0.08);
+  z-index: 10;
+  isolation: isolate;
+}
+
+/* sheen: light catching the top of the glass */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--glass-sheen) 0%, transparent 45%, transparent 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.nav a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 550;
+  border-radius: 26px;
+  transition:
+    color var(--fast) var(--ease),
+    background-color 220ms var(--ease),
+    box-shadow 220ms var(--ease),
+    transform var(--fast) var(--ease);
+}
+
+.nav a:active {
+  transform: scale(0.94);
+}
+
+@media (max-width: 767px) {
+  .nav a[aria-current] {
+    background: var(--glass-bubble);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 1px 4px rgb(0 0 0 / 0.08);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav a[aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav a[aria-current] .nav-icon {
+  stroke-width: 2.2;
+}
+
+/* Desktop: top navigation, pill tabs */
+@media (min-width: 768px) {
+  .nav {
+    position: sticky;
+    inset: 0 0 auto 0;
+    order: -1;
+    justify-content: center;
+    gap: 4px;
+    height: var(--nav-height);
+    padding: 10px 16px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .nav::before {
+    display: none;
+  }
+  .nav a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    gap: 8px;
+    padding: 0 14px;
+    font-size: 0.92rem;
+  }
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .nav a:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  .nav a[aria-current] {
+    background: var(--accent-soft);
+  }
+  .outlet {
+    padding: 24px var(--space);
+  }
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space);
+  padding-top: 15vh;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  min-height: var(--tap);
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.1),
+    0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}

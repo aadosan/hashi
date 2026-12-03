@@ -1,0 +1,24 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "cards",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "deckId", "order": "ASCENDING" },
+        { "fieldPath": "due", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "cards",
+      "fieldPath": "revlog",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "notes",
+      "fieldPath": "fields",
+      "indexes": []
+    }
+  ]
+}

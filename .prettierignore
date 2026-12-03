@@ -1,0 +1,7 @@
+dist/
+dev-dist/
+coverage/
+node_modules/
+fixtures/
+package-lock.json
+SPEC.md

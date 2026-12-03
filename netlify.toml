@@ -1,0 +1,72 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Firebase Auth helper pages served from this domain (VITE_FIREBASE_AUTH_DOMAIN =
+# the site's domain). Google sign-in by redirect in the installed iOS PWA needs the
+# auth handler on the same origin, because Safari partitions third-party storage.
+# https://firebase.google.com/docs/auth/web/redirect-best-practices (option 3)
+# SETUP: replace YOUR-FIREBASE-PROJECT-ID with your Firebase project id (docs/SETUP.md).
+[[redirects]]
+  from = "/__/auth/*"
+  to = "https://YOUR-FIREBASE-PROJECT-ID.firebaseapp.com/__/auth/:splat"
+  status = 200
+  force = true
+
+# AI proxy: /api/ai -> netlify/functions/ai.mjs
+[[redirects]]
+  from = "/api/ai"
+  to = "/.netlify/functions/ai"
+  status = 200
+
+# Pronunciation (Azure AI Speech): /api/tts -> netlify/functions/tts.mjs
+[[redirects]]
+  from = "/api/tts"
+  to = "/.netlify/functions/tts"
+  status = 200
+
+# Test notification: /api/push-test -> netlify/functions/push-test.mjs
+# (netlify/functions/reminders.mjs runs on a schedule and has no route)
+[[redirects]]
+  from = "/api/push-test"
+  to = "/.netlify/functions/push-test"
+  status = 200
+
+# FSRS optimizer: /api/optimize -> netlify/functions/optimize.mjs
+[[redirects]]
+  from = "/api/optimize"
+  to = "/.netlify/functions/optimize"
+  status = 200
+
+# fsrs-rs native module: loaded at runtime, not bundled; ship the Linux binary.
+[functions.optimize]
+  external_node_modules = ["@open-spaced-repetition/binding"]
+  included_files = ["node_modules/@open-spaced-repetition/binding-linux-x64-gnu/**"]
+
+# SPA fallback (History API router)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# The service worker and manifest must be revalidated so updates are picked up.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Content-Type = "application/manifest+json"
+
+# Hashed build assets never change.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

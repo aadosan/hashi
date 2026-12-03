@@ -1,0 +1,146 @@
+/*
+ * Design tokens. Surfaces are layered (page < card < raised), separated by
+ * elevation and soft borders rather than hard lines; one accent hue; touch
+ * targets of at least 44px; motion is short and respects reduced motion.
+ */
+:root {
+  color-scheme: light;
+  /* page, cards and raised surfaces */
+  --page: #f3f4f8;
+  --bg: #ffffff;
+  --surface: #f6f7fa;
+  --surface-2: #eceef3;
+  --text: #15181e;
+  --muted: #5f6878;
+  --border: #e3e6ec;
+  --border-strong: #cfd4dd;
+  --accent: #3a6ea5;
+  --accent-hover: #2f5c8c;
+  --accent-text: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --ring: color-mix(in srgb, var(--accent) 45%, transparent);
+  --danger: #d1343a;
+  /* speaker buttons: female and male voice */
+  --voice-f: #c2457e;
+  --voice-m: #2f6fb8;
+  --warning: #9a5b00;
+  --warning-bg: #fff4e0;
+  --info-bg: #e9f0f8;
+  --count-new: #2f6fe0;
+  --count-learn: #d1343a;
+  --count-due: #1f8a4c;
+  --rate-again: #d1343a;
+  --rate-hard: #b26a00;
+  --rate-good: #1f8a4c;
+  --rate-easy: #2f6fe0;
+  --flag-1: #e53935;
+  --flag-2: #fb8c00;
+  --flag-3: #43a047;
+  --flag-4: #1e88e5;
+  --nav-glass: rgb(255 255 255 / 0.3);
+  --glass-edge: rgb(255 255 255 / 0.55);
+  --glass-highlight: rgb(255 255 255 / 0.9);
+  --glass-sheen: rgb(255 255 255 / 0.45);
+  --glass-bubble: rgb(255 255 255 / 0.5);
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-md: 0 4px 12px rgb(16 24 40 / 0.08), 0 2px 4px rgb(16 24 40 / 0.04);
+  --shadow-lg: 0 18px 40px rgb(16 24 40 / 0.16), 0 4px 10px rgb(16 24 40 / 0.06);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 20px;
+  --space: 16px;
+  --tap: 44px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 140ms;
+  --nav-height: 64px;
+  /* space under the phone nav: the home indicator */
+  --nav-bottom: env(safe-area-inset-bottom);
+  /* the phone tab bar floats: its distance from the screen edge (over the home
+     indicator zone, like iOS 26) and the room it takes, for content and toasts */
+  --nav-float: max(10px, calc(env(safe-area-inset-bottom) - 12px));
+  --nav-space: calc(var(--nav-height) + var(--nav-float) + 8px);
+  --font:
+    system-ui, -apple-system, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto,
+    'Helvetica Neue', sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --page: #0b0d11;
+    --bg: #14171d;
+    --surface: #1a1e25;
+    --surface-2: #232832;
+    --text: #e9ecf2;
+    --muted: #9aa3b2;
+    --border: #262b34;
+    --border-strong: #353b47;
+    --accent: #7fa9de;
+    --accent-hover: #a0c0ea;
+    --accent-text: #0b0d11;
+    --danger: #ff6b6b;
+    --voice-f: #f08bba;
+    --voice-m: #7fb0ec;
+    --warning: #ffb74d;
+    --warning-bg: #2d2416;
+    --info-bg: #142131;
+    --count-new: #6ea8ff;
+    --count-learn: #ff6b6b;
+    --count-due: #5ad08a;
+    --rate-again: #ff6b6b;
+    --rate-hard: #f0a54a;
+    --rate-good: #5ad08a;
+    --rate-easy: #6ea8ff;
+    --nav-glass: rgb(28 32 40 / 0.28);
+    --glass-edge: rgb(255 255 255 / 0.1);
+    --glass-highlight: rgb(255 255 255 / 0.14);
+    --glass-sheen: rgb(255 255 255 / 0.07);
+    --glass-bubble: rgb(255 255 255 / 0.12);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 14px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 18px 44px rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b0d11;
+  --bg: #14171d;
+  --surface: #1a1e25;
+  --surface-2: #232832;
+  --text: #e9ecf2;
+  --muted: #9aa3b2;
+  --border: #262b34;
+  --border-strong: #353b47;
+  --accent: #7fa9de;
+  --accent-hover: #a0c0ea;
+  --accent-text: #0b0d11;
+  --danger: #ff6b6b;
+  --voice-f: #f08bba;
+  --voice-m: #7fb0ec;
+  --warning: #ffb74d;
+  --warning-bg: #2d2416;
+  --info-bg: #142131;
+  --count-new: #6ea8ff;
+  --count-learn: #ff6b6b;
+  --count-due: #5ad08a;
+  --rate-again: #ff6b6b;
+  --rate-hard: #f0a54a;
+  --rate-good: #5ad08a;
+  --rate-easy: #6ea8ff;
+  --nav-glass: rgb(28 32 40 / 0.28);
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --glass-highlight: rgb(255 255 255 / 0.14);
+  --glass-sheen: rgb(255 255 255 / 0.07);
+  --glass-bubble: rgb(255 255 255 / 0.12);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 18px 44px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+  }
+}
