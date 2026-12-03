@@ -7,6 +7,14 @@ English**. It reads and writes Anki decks, works offline as an installable web a
 your devices and has an AI assistant and natural pronunciation on every card. You host it yourself, on
 free tiers of Firebase, Netlify, Gemini and Azure.
 
+<p align="center">
+  <img src="docs/screenshots/decks.png" width="160" alt="Decks with the streak in the top bar">
+  <img src="docs/screenshots/study-answer.png" width="160" alt="Studying a Japanese card: reading, meaning, voices, Ask AI">
+  <img src="docs/screenshots/study-answer-dark.png" width="160" alt="The same card in dark mode">
+  <img src="docs/screenshots/stats.png" width="160" alt="Statistics with the streak">
+  <img src="docs/screenshots/library.png" width="160" alt="Library: notes, cards and their place in the queue">
+</p>
+
 ## Why I built it
 
 I'm Polish and I live and work in Japan. I studied Japanese with Anki for a long time: its scheduling is
@@ -36,6 +44,28 @@ Polish for Japanese speakers, and English for both.
   running on your device.
 - Offline-first sync between devices (Firestore), light and dark themes, interface in English, Polish and
   Japanese, keyboard shortcuts, first-run guides.
+
+## Hashi and Anki
+
+Hashi is not a replacement for everything Anki does. It keeps Anki's model and scheduler and adds what a
+language learner needs every day.
+
+|                                                                        | Anki                                     | Hashi                                                                       |
+| ---------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------- |
+| Decks, notes, templates, cloze                                         | ✓                                        | ✓ same model, reads and writes `.apkg`                                      |
+| FSRS, optimizer, load balancer                                         | ✓                                        | ✓ (FSRS-6, Easy Days too)                                                   |
+| Phone                                                                  | AnkiDroid (free), AnkiMobile (paid, iOS) | the same app everywhere, installed from the browser (PWA), also on iOS      |
+| Sync                                                                   | AnkiWeb                                  | your own Firebase project, offline-first                                    |
+| Taking a break                                                         | cards pile up; "Set due date" by hand    | **freeze time**: the schedule waits, then most-forgotten cards first        |
+| Big backlog                                                            | —                                        | **recovery plan** spreads it over the days you choose                       |
+| Daily streak, push reminders                                           | add-ons                                  | built in; the streak survives a freeze; reminders on every device           |
+| Natural voices                                                         | system voices (`{{tts}}`) or add-ons     | Azure neural voices, recorded once and synced, plus device voices           |
+| Pronunciation check                                                    | —                                        | microphone check for Polish and Japanese (incl. pitch accent)               |
+| AI explanations                                                        | add-ons                                  | built in under every answer (Gemini), with your own questions               |
+| Add cards from a description                                           | —                                        | **Add with AI**: describe what you heard, review, save                      |
+| Japanese / Polish / English help                                       | depends on the deck                      | per-language card types, prompts, readings, forms and IPA                   |
+| Add-ons, filtered decks, image occlusion, MathJax, detailed statistics | ✓                                        | — (simpler on purpose)                                                      |
+| Setup                                                                  | install and go                           | about an hour: your own Firebase, Netlify and keys ([setup](docs/SETUP.md)) |
 
 ## Quick start
 
